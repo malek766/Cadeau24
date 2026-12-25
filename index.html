@@ -156,7 +156,7 @@ function loadLocal(){try{return JSON.parse(localStorage.getItem(localKey(treeId)
 function saveLocal(){if(data&&treeId)localStorage.setItem(localKey(treeId),JSON.stringify(data))}
 function refreshTree(){
  if(!data)return;
- $("owner").value=data.owner||"";$("createBtn").disabled=true;$("copyBtn").disabled=false;$("share").style.display="block";$("share").textContent=location.href;
+ $("owner").value=data.owner||"";$("createBtn").disabled=false;$("copyBtn").disabled=false;$("share").style.display="block";$("share").textContent=location.href;
  $("headline").innerHTML=tr("owner")+escapeHTML(data.owner||"");
  renderGifts();
 }
