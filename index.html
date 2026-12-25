@@ -182,7 +182,7 @@ document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>s
 $("goSendBtn").onclick=()=>showView("send");
 $("backTreeBtn").onclick=()=>showView("tree");
 $("treeShareBtn").onclick=()=>$("copyBtn").click();
-
+$("navTree").addEventListener("click",renderGifts);
 async function init(){
  if(window.supabase&&SUPABASE_URL&&SUPABASE_ANON_KEY){supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);remote=true}
  if(treeId){if(!(await loadRemote()))data=loadLocal();if(data){refreshTree();showView("tree")}else{showView("home");setStatus(tr("noTree"))}}else{showView("home")}
@@ -213,7 +213,7 @@ $("sendBtn").onclick=async()=>{
   if(data){data.gifts.push({slot:assignedSlot,sender,message})}
 
  }else{data.gifts.push({slot,sender,message});saveLocal()}
- $("sender").value="";$("message").value="";renderGifts();setStatus(tr("saved"));
+ $("sender").value="";$("message").value="";renderGifts();setStatus(tr("saved")); $("modalEmoji").textContent="✅";$("modalTitle").textContent="Cadeau envoyé 🎁";$("modalText").textContent="Ton message est bien arrivé. Il s’ouvrira le 31 décembre à minuit.";$("modal").classList.add("open");
 };
 async function openGift(i){
  if(!isOpen()){setStatus(tr("locked"));return}
