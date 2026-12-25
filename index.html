@@ -150,7 +150,7 @@ function renderGifts(){
   b.innerHTML=`<span>${opened?"✨":"🎁"}</span><span class="num">${String(i+1).padStart(2,"0")}</span>`;
   b.onclick=()=>openGift(i);grid.appendChild(b);
  }
- $("giftProgress").textContent=`${giftCount()} 🎁`; if(remote&&treeId)db.rpc("gift_count",{p_tree_id:treeId}).then(({data:n,error})=>{if(!error){$("giftProgress").textContent=n+" 🎁";$("modeLabel").textContent="🎁 "+n+" cadeaux"}});
+ $("giftProgress").textContent=`${giftCount()} 🎁`; if(remote&&treeId)db.rpc("gift_count",{p_tree_id:treeId}).then(({data:n,error})=>{if(error){setStatus("Compteur : "+error.message);return}$("giftProgress").textContent=n+" 🎁";$("modeLabel").textContent="🎁 "+n+" cadeaux";if(!isOpen())[...grid.children].slice(0,n).forEach(b=>{b.classList.add("opened");b.firstElementChild.textContent="💌"})});
 }
 function localKey(id){return "c24_"+id}
 function loadLocal(){try{return JSON.parse(localStorage.getItem(localKey(treeId))||"null")}catch{return null}}
